@@ -22,7 +22,6 @@ local shade
 -- This is also a good place to setup other settings (vim.opt)
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
-vim.g.maplocalleader = ","
 
 -- Settings
 vim.o.syntax = on
@@ -39,11 +38,10 @@ vim.o.showmode = false
 vim.o.wrap = false
 vim.o.clipboard = "unnamedplus"
 vim.o.cursorline = true
-vim.opt.showtabline = 1
 
-vim.opt.spell = true
-vim.opt.spelllang = { "en", "fr" }
-vim.opt.completeopt = { "menuone", "noselect", "popup" }
+--vim.opt.spell = true
+--vim.opt.spelllang = { "en", "fr" }
+--vim.opt.completeopt = { "menuone", "noselect", "popup" }
 
 vim.lsp.enable('all')
 
@@ -140,10 +138,10 @@ vim.cmd.colorscheme "catppuccin-nvim"
 require('lualine').setup {
   options = {
     icons_enabled = true, colored = true,
-    theme = 'auto',
-    component_separators = { left = '', right = ''},
+    theme = 'catppuccin-nvim',
+    --component_separators = { left = '', right = ''},
     section_separators = { left = '', right = ''},
-    --component_separators = { left = '|', right = '|' },
+    component_separators = { left = '|', right = '|' },
     --section_separators = { left = ' ', right = ' ' },
     disabled_filetypes = {
       statusline = {},
@@ -193,32 +191,3 @@ require('lualine').setup {
   inactive_winbar = {},
   extensions = {}
 }
-
--- fzf
-require("fzf-lua").setup()
-vim.keymap.set('n', '<C-p>', function() require('fzf-lua').files() end, { desc = 'Fzf-lua: Find files' })
-
-
--- LaTeX
-vim.g.vimtex_compiler_method = 'latexmk'
-
-vim.g.vimtex_compiler_latexmk = {
-  continuous = 1,
-  options = {
-    '-lualatex',
-    '-shell-escape',
-    '-verbose',
-    '-file-line-error',
-    '-synctex=1',
-    '-interaction=nonstopmode',
-  },
-}
-
-vim.lsp.config('texlab', {}) 
-
-vim.g.vimtex_quickfix_mode = 0
-vim.g.tex_flavor = 'latex'
-
-vim.opt.foldmethod = 'expr'
-vim.opt.foldexpr = 'nvim_treesitter#folderxpr()'
-vim.opt.foldenable = false
